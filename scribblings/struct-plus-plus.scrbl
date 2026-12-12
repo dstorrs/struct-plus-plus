@@ -463,7 +463,7 @@ Nope!  You cannot invalidate the structure by way of the functional setters/upda
 
 @subsubsection{Summary}
       
-When marshalling a struct for writing to a database, a file, etc, it is useful to turn it into a different data structure, usually but not always a hash.  Converters will change the struct into a hash, then pass the hash to the @racket[hash-remap] function in @racketmodname[handy], allowing you to return anything you want.  @racket[hash-remap] takes a series of keyword arguments specifying how the hash should be mangled.  Specifically:
+When marshalling a struct for writing to a database, a file, etc, it is useful to turn it into a different data structure, usually but not always a hash.  Converters will change the struct into a hash, then pass the hash to the @racket[hash-remap] function in @hyperlink["https://github.com/dstorrs/racket-dstorrs-libs/blob/7e816d2b5f65a92ab01b29a320cc2c71d7870dbb/hash.rkt#L508"]{@racketmodfont{handy}}, allowing you to return anything you want.  @racket[hash-remap] takes a series of keyword arguments specifying how the hash should be mangled.  Specifically:
 
 @itemlist[
  @item{@racket[#:remove] <list> : delete the keys in the list from the hash}
@@ -796,7 +796,7 @@ Some of these were already mentioned above:
  @item{@racket[#:check] rules take exactly one expression in their code segment.  If the returned value is true then the rule passed, and if it's @racket[#f] then the rule calls @racket[raise-arguments-error]}
  @item{Rules are processed in order. Changes made by a @racket[#:transform] rule will be seen by later rules}
  @item{None of the generated functions (@racket[struct-name++], @racket[set-struct-name-field-name], etc) are exported.  You'll need to list them in your @racket[provide] line manually}
- @item{See the @racket[hash-remap] function in the @racketmodname[handy] module for details on what the @racket[#:convert-for] converter options mean}
+ @item{See the @racket[hash-remap] function in the @hyperlink["https://github.com/dstorrs/racket-dstorrs-libs/blob/7e816d2b5f65a92ab01b29a320cc2c71d7870dbb/hash.rkt#L508"]{@racketmodfont{handy}} module for details on what the @racket[#:convert-for] converter options mean}
  ]
 
 @subsection{TODOs}
